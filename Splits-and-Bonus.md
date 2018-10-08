@@ -1,8 +1,10 @@
 It is assumed that the ordersize being received by instrat is adjusted for historical splits/bonus.
 However, positions within instrat need to be manually adjusted for splits/bonus.
 
-To achieve this, _Trade_ object incorporates a field called splitadjust. If this field does not  exist/ is not populated/has a zero value, then instrat defaults the value to 1.
+To achieve this, _Trade_ object incorporates two fields: _entrysplitadjust _and _exitsplitadjust_. If these fields do not  exist/ are not populated/have a zero value, then instrat defaults the value to 1.
 
-When you ask inStrat for _Trade.getEntrySize()_, inStrat multiples original _Trade.entrysize_ on account of trade with _Trade.splitadjust_.
+When you ask inStrat for _Trade.getEntrySize()_, inStrat multiples original _Trade.entrysize_ on account of trade with _Trade.entrysplitadjust_. Similar behavior occurs for _Trade.getExitSize()_
 
-Users are expected to run scripts to manually update Trade.splitadjust
+**CAUTION**: inStrat only stores the last exit date. So, in case there were multiple exit dates for a single internal order id, it is possible that a single value of Trade.exitsplitadjust will not correctly capture the net position. Users should manually track and split such trades to correctly reflect net position.
+
+Users are expected to run scripts to manually update _Trade.entrysplitadjust_ and _Trade.exitsplitadjust_
